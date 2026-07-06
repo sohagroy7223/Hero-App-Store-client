@@ -17,23 +17,26 @@ const router = createBrowserRouter([
       {
         path: "",
         element: <Home></Home>,
-        loader: () => fetch("http://localhost:5000/apps"),
+        loader: () => fetch("https://hero-app-store-server.onrender.com/apps"),
       },
       {
         path: "/apps",
         element: <AllAppsPage></AllAppsPage>,
-        loader: () => fetch("http://localhost:5000/apps?limit=10&skip=10"),
+        loader: () =>
+          fetch(
+            "https://hero-app-store-server.onrender.com/apps?limit=10&skip=10",
+          ),
       },
       {
         path: "/apps/:id",
         element: <AppDetails></AppDetails>,
         loader: ({ params }) =>
-          fetch(`http://localhost:5000/apps/${params.id}`),
+          fetch(`https://hero-app-store-server.onrender.com/apps/${params.id}`),
       },
       {
         path: "/installations",
         element: <MyInstallation></MyInstallation>,
-        loader: () => fetch("http://localhost:5000/apps"),
+        loader: () => fetch("https://hero-app-store-server.onrender.com/apps"),
       },
       {
         path: "/blogs",
