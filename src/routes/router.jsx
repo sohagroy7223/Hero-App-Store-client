@@ -22,10 +22,10 @@ const router = createBrowserRouter([
       {
         path: "/apps",
         element: <AllAppsPage></AllAppsPage>,
-        loader: () =>
-          fetch(
-            "https://hero-app-store-server.onrender.com/apps?limit=10&skip=10",
-          ),
+        // loader: () =>
+        //   fetch(
+        //     "https://hero-app-store-server.onrender.com/apps?limit=10&skip=10",
+        //   ),
       },
       {
         path: "/apps/:id",

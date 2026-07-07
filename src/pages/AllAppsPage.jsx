@@ -1,10 +1,27 @@
 import { DiVisualstudio } from "react-icons/di";
 import AppCard from "../ui/AppCard";
+import { useEffect, useState } from "react";
+import { data } from "react-router";
+// import useAxiosInstance from "../Hook/useAxiosInstance";
 
-import { useLoaderData } from "react-router";
+// import { useLoaderData } from "react-router";
 
 const AllAppsPage = () => {
-  const apps = useLoaderData();
+  const [apps, setApps] = useState([]);
+  const [totalApp, setTotalApp] = useState(0);
+  // const apps = useLoaderData();
+  // const axiosInstance = useAxiosInstance();
+
+  useEffect(() => {
+    fetch("http://localhost:5000/apps?limit=10&skip=10")
+      .then((res) => res.json())
+      .then((data) => {
+        console.log(data.apps);
+        setApps(data.apps);
+        setTotalApp(data.total);
+      });
+  }, []);
+
   return (
     <div>
       <title>All Apps | Hero Apps</title>
@@ -22,7 +39,7 @@ const AllAppsPage = () => {
       <div className="w-11/12 mx-auto flex flex-col-reverse lg:flex-row gap-5 items-start justify-between lg:items-end mt-10">
         <div>
           <h2 className="text-lg underline font-bold">
-            ({apps.length}) Apps Found
+            ({totalApp}) Apps Found
           </h2>
         </div>
 
@@ -66,7 +83,7 @@ const AllAppsPage = () => {
       <>
         {/* Apps Grid */}
         <div className="w-11/12 mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 my-10 gap-5">
-          {apps.length === 0 ? (
+          {apps === 0 ? (
             <div className="col-span-full text-center py-10 space-y-10">
               <h2 className="text-6xl font-semibold opacity-60">
                 No Apps Found
