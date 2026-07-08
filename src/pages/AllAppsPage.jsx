@@ -1,7 +1,7 @@
 import { DiVisualstudio } from "react-icons/di";
 import AppCard from "../ui/AppCard";
 import { useEffect, useState } from "react";
-import { data } from "react-router";
+import useAxiosInstance from "../Hook/useAxiosInstance";
 // import useAxiosInstance from "../Hook/useAxiosInstance";
 
 // import { useLoaderData } from "react-router";
@@ -9,18 +9,30 @@ import { data } from "react-router";
 const AllAppsPage = () => {
   const [apps, setApps] = useState([]);
   const [totalApp, setTotalApp] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
+  const [currentPage, setCurrentPage] = useState(0);
+  const limit = 10;
   // const apps = useLoaderData();
-  // const axiosInstance = useAxiosInstance();
+  const axiosInstance = useAxiosInstance();
 
   useEffect(() => {
-    fetch("http://localhost:5000/apps?limit=10&skip=10")
-      .then((res) => res.json())
-      .then((data) => {
-        console.log(data.apps);
-        setApps(data.apps);
-        setTotalApp(data.total);
+    axiosInstance
+      .get(`/apps?limit=${limit}&skip=${currentPage * limit}`)
+      .then((res) => {
+        setApps(res.data.apps || []);
+        setTotalApp(res.data.total || 0);
+        const page = Math.ceil(res.data.total / limit);
+        setTotalPages(page);
       });
-  }, []);
+
+    // fetch("http://localhost:5000/apps?limit=10&skip=0")
+    //   .then((res) => res.json())
+    //   .then((data) => {
+    //     console.log(data.apps);
+    //     setApps(data.apps);
+    //     setTotalApp(data.total);
+    //   });
+  }, [axiosInstance, currentPage]);
 
   return (
     <div>
@@ -83,7 +95,7 @@ const AllAppsPage = () => {
       <>
         {/* Apps Grid */}
         <div className="w-11/12 mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 my-10 gap-5">
-          {apps === 0 ? (
+          {apps.length === 0 ? (
             <div className="col-span-full text-center py-10 space-y-10">
               <h2 className="text-6xl font-semibold opacity-60">
                 No Apps Found
@@ -95,6 +107,16 @@ const AllAppsPage = () => {
           )}
         </div>
       </>
+      <div className="flex justify-center flex-wrap gap-5 py-5">
+        {[...Array(totalPages).keys()].map((i) => (
+          <button
+            onClick={() => setCurrentPage(i)}
+            className={`btn ${i === currentPage && " btn-primary"}`}
+          >
+            {i}
+          </button>
+        ))}
+      </div>
     </div>
   );
 };
