@@ -6,7 +6,8 @@ import { toast } from "react-toastify";
 
 const MyInstallation = () => {
   const [myAppsIds] = useState(JSON.parse(localStorage.getItem("apps")) || []);
-  const allApps = useLoaderData();
+  const apps = useLoaderData();
+  const allApps = apps.apps;
   const [myApps, setMyApps] = useState([]);
 
   useEffect(() => {

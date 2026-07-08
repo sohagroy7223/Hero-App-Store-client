@@ -11,13 +11,17 @@ const AllAppsPage = () => {
   const [totalApp, setTotalApp] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [currentPage, setCurrentPage] = useState(0);
+  const [sort, setSort] = useState("size");
+  const [order, setOrder] = useState("");
   const limit = 10;
   // const apps = useLoaderData();
   const axiosInstance = useAxiosInstance();
 
   useEffect(() => {
     axiosInstance
-      .get(`/apps?limit=${limit}&skip=${currentPage * limit}`)
+      .get(
+        `/apps?limit=${limit}&skip=${currentPage * limit}&sort=${sort}&order=${order}`,
+      )
       .then((res) => {
         setApps(res.data.apps || []);
         setTotalApp(res.data.total || 0);
@@ -32,7 +36,14 @@ const AllAppsPage = () => {
     //     setApps(data.apps);
     //     setTotalApp(data.total);
     //   });
-  }, [axiosInstance, currentPage]);
+  }, [axiosInstance, currentPage, sort, order]);
+
+  const handelChange = (e) => {
+    // console.log(e.target.value);
+    const sortText = e.target.value;
+    setSort(sortText.split("-")[0]);
+    setOrder(sortText.split("-")[1]);
+  };
 
   return (
     <div>
@@ -78,7 +89,7 @@ const AllAppsPage = () => {
         </form>
 
         <div className="">
-          <select className="select bg-white">
+          <select onChange={handelChange} className="select bg-white">
             <option selected disabled={true}>
               Sort by <span className="text-xs">R / S / D</span>
             </option>
@@ -118,6 +129,7 @@ const AllAppsPage = () => {
         )}
         {[...Array(totalPages).keys()].map((i) => (
           <button
+            key={i._id}
             onClick={() => setCurrentPage(i)}
             className={`btn ${i === currentPage && " btn-primary"}`}
           >
