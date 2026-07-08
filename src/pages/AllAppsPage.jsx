@@ -108,6 +108,14 @@ const AllAppsPage = () => {
         </div>
       </>
       <div className="flex justify-center flex-wrap gap-5 py-5">
+        {currentPage > 0 && (
+          <button
+            onClick={() => setCurrentPage(currentPage - 1)}
+            className="btn"
+          >
+            prev
+          </button>
+        )}
         {[...Array(totalPages).keys()].map((i) => (
           <button
             onClick={() => setCurrentPage(i)}
@@ -116,6 +124,14 @@ const AllAppsPage = () => {
             {i}
           </button>
         ))}
+        {currentPage < totalPages - 1 && (
+          <button
+            onClick={() => setCurrentPage(currentPage + 1)}
+            className="btn"
+          >
+            next
+          </button>
+        )}
       </div>
     </div>
   );
