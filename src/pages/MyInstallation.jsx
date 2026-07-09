@@ -28,7 +28,7 @@ const MyInstallation = () => {
       setMyApps([...sorted]);
     } else if (type == "desc") {
       const sorted = myApps.sort((a, b) => b.size - a.size);
-      console.log(type, sorted);
+      // console.log(type, sorted);
       setMyApps([...sorted]);
     }
   };
