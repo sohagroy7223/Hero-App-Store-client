@@ -64,7 +64,11 @@ const Header = () => {
           <ul className="menu menu-horizontal px-1 gap-5">{nav}</ul>
         </div>
         <div className="navbar-end">
-          <a className=" btn btn-secondary bg-gradient-to-r from-violate-500 to-blue-500">
+          <a
+            className="btn btn-secondary bg-gradient-to-r from-violate-500 to-blue-500"
+            target="_blank"
+            href="https://github.com/sohagroy7223"
+          >
             <BsGithub></BsGithub> Contribute
           </a>
         </div>
@@ -74,3 +78,4 @@ const Header = () => {
 };
 
 export default Header;
+<a className=" "></a>;

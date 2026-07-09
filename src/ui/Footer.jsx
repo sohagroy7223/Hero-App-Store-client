@@ -44,16 +44,26 @@ const Footer = () => {
           <ul className="text-white flex gap-4 text-xl space-y-2">
             <li>
               {" "}
-              <FaFacebook></FaFacebook>
+              <FaFacebook className="cursor-pointer">
+                <link href="https://www.facebook.com/sohag.roy.283426" />
+              </FaFacebook>
             </li>
             <li>
-              <BsYoutube></BsYoutube>
+              <BsYoutube>
+                {" "}
+                <a href="https://www.youtube.com/@sohagroy7223" />
+              </BsYoutube>
             </li>
             <li>
-              <BsTwitterX></BsTwitterX>
+              <BsTwitterX>
+                <a href="https://x.com/sohag_roy7223" />
+              </BsTwitterX>
             </li>
             <li>
-              <ImInstagram></ImInstagram>
+              <ImInstagram>
+                {" "}
+                <a href="https://www.instagram.com/sohagroy7223/" />
+              </ImInstagram>
             </li>
           </ul>
         </div>
