@@ -13,6 +13,7 @@ const AllAppsPage = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [sort, setSort] = useState("size");
   const [order, setOrder] = useState("");
+  const [searchText, setSearchText] = useState("");
   const limit = 10;
   // const apps = useLoaderData();
   const axiosInstance = useAxiosInstance();
@@ -20,7 +21,7 @@ const AllAppsPage = () => {
   useEffect(() => {
     axiosInstance
       .get(
-        `/apps?limit=${limit}&skip=${currentPage * limit}&sort=${sort}&order=${order}`,
+        `/apps?limit=${limit}&skip=${currentPage * limit}&sort=${sort}&order=${order}&search=${searchText}`,
       )
       .then((res) => {
         setApps(res.data.apps || []);
@@ -36,13 +37,17 @@ const AllAppsPage = () => {
     //     setApps(data.apps);
     //     setTotalApp(data.total);
     //   });
-  }, [axiosInstance, currentPage, sort, order]);
+  }, [axiosInstance, currentPage, sort, order, searchText]);
 
   const handelChange = (e) => {
     // console.log(e.target.value);
     const sortText = e.target.value;
     setSort(sortText.split("-")[0]);
     setOrder(sortText.split("-")[1]);
+  };
+
+  const handelSearch = (e) => {
+    setSearchText(e.target.value);
   };
 
   return (
@@ -84,7 +89,12 @@ const AllAppsPage = () => {
                 <path d="m21 21-4.3-4.3"></path>
               </g>
             </svg>
-            <input type="search" className="" placeholder="Search Apps" />
+            <input
+              onChange={handelSearch}
+              type="search"
+              className=""
+              placeholder="Search Apps"
+            />
           </label>
         </form>
 
@@ -127,9 +137,9 @@ const AllAppsPage = () => {
             prev
           </button>
         )}
-        {[...Array(totalPages).keys()].map((i) => (
+        {[...Array(totalPages).keys()].map((i, index) => (
           <button
-            key={i._id}
+            key={index}
             onClick={() => setCurrentPage(i)}
             className={`btn ${i === currentPage && " btn-primary"}`}
           >
